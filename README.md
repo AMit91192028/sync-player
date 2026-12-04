@@ -389,6 +389,8 @@ MONGO_URI=mongodb://localhost:27017/piper-notification
 
 The notification service listens on fixed port `3001` in the current implementation.
 
+On Render, set `FRONTEND_URL=https://sync-player-khaki.vercel.app` on both the authentication and music services. Their CORS configuration and the music Socket.IO server use this origin. Local development continues to default to `http://localhost:5173`.
+
 ### Frontend
 
 The frontend defaults to `localhost:3000` for authentication and `localhost:3002` for music during local development. In production, authentication defaults to the deployed Auth service; set these Vite environment variables to override the service URLs:

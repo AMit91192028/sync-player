@@ -11,7 +11,11 @@ const _config = {
     AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
     S3_BUCKET: process.env.S3_BUCKET || 'spotify-piper-bucker1',
     REDIS_URI: process.env.REDIS_URI,
-    FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:5173',
+    FRONTEND_URL: process.env.FRONTEND_URL || (
+        process.env.NODE_EV === 'production'
+            ? 'https://sync-player-khaki.vercel.app'
+            : 'http://localhost:5173'
+    ),
     PORT: Number(process.env.PORT) || 3002,
     LEADER_LEASE_TTL_SEC: Number(process.env.LEADER_LEASE_TTL_SEC) || 20,
     LEADER_GRACE_PERIOD_MS: Number(process.env.LEADER_GRACE_PERIOD_MS) || 10000,
