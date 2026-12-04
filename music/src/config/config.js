@@ -12,7 +12,7 @@ const _config = {
     S3_BUCKET: process.env.S3_BUCKET || 'spotify-piper-bucker1',
     REDIS_URI: process.env.REDIS_URI,
     FRONTEND_URL: process.env.FRONTEND_URL || (
-        process.env.NODE_EV === 'production'
+        process.env.NODE_ENV === 'production'
             ? 'https://sync-player-khaki.vercel.app'
             : 'http://localhost:5173'
     ),
