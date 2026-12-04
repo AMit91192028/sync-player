@@ -3,8 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { io } from 'socket.io-client';
 import axios from 'axios';
 import { SyncContext } from './syncContext';
-
-const MUSIC_API_BASE = import.meta.env.VITE_MUSIC_URL || 'http://localhost:3002';
+import { MUSIC_API_BASE_URL } from '../config/api';
 
 function getOrCreateDeviceId() {
     const saved = localStorage.getItem('syncplay-device-id');
@@ -125,7 +124,7 @@ export function SyncProvider({ user, children }) {
             return;
         }
 
-        const newSocket = io(MUSIC_API_BASE, {
+        const newSocket = io(MUSIC_API_BASE_URL, {
             withCredentials: true,
             transports: ['websocket', 'polling']
         });
@@ -321,7 +320,7 @@ export function SyncProvider({ user, children }) {
 
         try {
             const response = await axios.patch(
-                `${MUSIC_API_BASE}/api/music/sync/devices/${encodeURIComponent(deviceId)}/preference`,
+                `${MUSIC_API_BASE_URL}/api/music/sync/devices/${encodeURIComponent(deviceId)}/preference`,
                 { syncEnabled: enabled },
                 { withCredentials: true }
             );

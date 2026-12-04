@@ -5,8 +5,7 @@ import axios from 'axios'
 import { useSync } from '../context/syncContext'
 import FollowerChoiceModal from '../components/FollowerChoiceModal'
 import { PlayIcon, SearchIcon, SyncDevicesIcon, MusicNoteIcon } from '../components/Icons'
-
-const MUSIC_API_BASE = import.meta.env.VITE_MUSIC_URL || 'http://localhost:3002'
+import { MUSIC_API_BASE_URL } from '../config/api'
 
 export default function Home() {
   const navigate = useNavigate();
@@ -32,8 +31,8 @@ export default function Home() {
   useEffect(() => {
     setLoading(true)
     Promise.all([
-      axios.get(`${MUSIC_API_BASE}/api/music`, { withCredentials: true }),
-      axios.get(`${MUSIC_API_BASE}/api/music/playlist`, { withCredentials: true })
+      axios.get(`${MUSIC_API_BASE_URL}/api/music`, { withCredentials: true }),
+      axios.get(`${MUSIC_API_BASE_URL}/api/music/playlist`, { withCredentials: true })
     ])
       .then(([musicResponse, playlistResponse]) => {
         setMusics(musicResponse.data.musics.map(m => ({

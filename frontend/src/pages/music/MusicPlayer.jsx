@@ -4,6 +4,7 @@ import './MusicPlayer.css'
 import axios from 'axios'
 import { useSync } from '../../context/syncContext'
 import FollowerChoiceModal from '../../components/FollowerChoiceModal'
+import { MUSIC_API_BASE_URL } from '../../config/api'
 import {
   ArrowLeftIcon,
   PlayIcon,
@@ -18,7 +19,6 @@ import {
   MusicNoteIcon
 } from '../../components/Icons'
 
-const MUSIC_API_BASE = import.meta.env.VITE_MUSIC_URL || 'http://localhost:3002'
 const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5, 2]
 
 export default function MusicPlayer() {
@@ -165,7 +165,7 @@ export default function MusicPlayer() {
   const fetchTrackDetails = useCallback(async () => {
     try {
       setLoadError('')
-      const res = await axios.get(`${MUSIC_API_BASE}/api/music/get-details/${id}`, { withCredentials: true })
+      const res = await axios.get(`${MUSIC_API_BASE_URL}/api/music/get-details/${id}`, { withCredentials: true })
       setTrack(res.data.music)
     } catch (err) {
       const message = err.response?.data?.message || 'Unable to load track.'
@@ -184,7 +184,7 @@ export default function MusicPlayer() {
   }, [fetchTrackDetails])
 
   useEffect(() => {
-    axios.get(`${MUSIC_API_BASE}/api/music?limit=50`, { withCredentials: true })
+    axios.get(`${MUSIC_API_BASE_URL}/api/music?limit=50`, { withCredentials: true })
       .then((res) => {
         const list = res.data?.musics || []
         setCatalogTracks(list)

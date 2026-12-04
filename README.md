@@ -391,11 +391,14 @@ The notification service listens on fixed port `3001` in the current implementat
 
 ### Frontend
 
-The frontend uses `localhost:3000` for authentication and `localhost:3002` for music. The music URL can optionally be overridden:
+The frontend defaults to `localhost:3000` for authentication and `localhost:3002` for music during local development. In production, authentication defaults to the deployed Auth service; set these Vite environment variables to override the service URLs:
 
 ```env
-VITE_MUSIC_URL=http://localhost:3002
+VITE_AUTH_URL=https://sync-player-5gc8.onrender.com
+VITE_MUSIC_URL=https://music-service-lsn8.onrender.com
 ```
+
+These values are public API URLs, not secrets. Local development uses localhost by default; production defaults to the deployed services shown above.
 
 ---
 

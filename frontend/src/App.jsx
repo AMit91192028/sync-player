@@ -10,6 +10,7 @@ import UploadMusic from './pages/artist/UploadMusic'
 import MusicPlayer from './pages/music/MusicPlayer'
 import { SyncProvider } from './context/SyncProvider'
 import { useSync } from './context/syncContext'
+import { AUTH_API_BASE_URL } from './config/api'
 import {
   DiscoverIcon,
   DashboardIcon,
@@ -31,7 +32,7 @@ function AppShell({ user, setUser }) {
     setLogoutError('')
 
     try {
-      await axios.post('http://localhost:3000/api/auth/logout', {}, { withCredentials: true })
+      await axios.post(`${AUTH_API_BASE_URL}/api/auth/logout`, {}, { withCredentials: true })
       setUser(null)
       navigate('/login', { replace: true })
     } catch (error) {
@@ -173,7 +174,7 @@ function App() {
   const [ authLoading, setAuthLoading ] = useState(true)
 
   useEffect(() => {
-    axios.get('http://localhost:3000/api/auth/me', { withCredentials: true })
+    axios.get(`${AUTH_API_BASE_URL}/api/auth/me`, { withCredentials: true })
       .then(response => setUser(response.data.user))
       .catch(() => setUser(null))
       .finally(() => setAuthLoading(false))

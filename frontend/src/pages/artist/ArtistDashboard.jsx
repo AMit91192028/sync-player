@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import './ArtistDashboard.css'
 import axios from 'axios'
 import { PlayIcon, UploadIcon, MusicNoteIcon } from '../../components/Icons'
+import { MUSIC_API_BASE_URL } from '../../config/api'
 
 export default function ArtistDashboard() {
 
@@ -16,8 +17,8 @@ export default function ArtistDashboard() {
     useEffect(() => {
         setLoading(true)
         Promise.all([
-            axios.get("http://localhost:3002/api/music/artist-musics", { withCredentials: true }),
-            axios.get("http://localhost:3002/api/music/playlist/artist", { withCredentials: true })
+            axios.get(`${MUSIC_API_BASE_URL}/api/music/artist-musics`, { withCredentials: true }),
+            axios.get(`${MUSIC_API_BASE_URL}/api/music/playlist/artist`, { withCredentials: true })
         ])
             .then(([musicResponse, playlistResponse]) => {
                 setMusics(musicResponse.data.musics.map(m => ({

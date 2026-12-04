@@ -3,6 +3,7 @@ import './UploadMusic.css'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { UploadIcon, MusicNoteIcon, ArrowLeftIcon } from '../../components/Icons'
+import { MUSIC_API_BASE_URL } from '../../config/api'
 
 export default function UploadMusic() {
 
@@ -79,7 +80,7 @@ export default function UploadMusic() {
 
         setSubmitting(true)
         try {
-             await axios.post("http://localhost:3002/api/music/upload", formData, { withCredentials: true })
+             await axios.post(`${MUSIC_API_BASE_URL}/api/music/upload`, formData, { withCredentials: true })
              navigate('/artist/dashboard')
         } catch (error) {
              setUploadError(error.response?.data?.message || 'The upload failed. Please try again.')

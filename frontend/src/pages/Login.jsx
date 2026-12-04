@@ -3,6 +3,7 @@ import './Login.css'
 import axios from 'axios'
 import { Link, useNavigate } from 'react-router-dom'
 import { MusicNoteIcon } from '../components/Icons'
+import { AUTH_API_BASE_URL } from '../config/api'
 
 export default function Login({ onAuthenticated }) {
     const navigate = useNavigate();
@@ -24,7 +25,7 @@ export default function Login({ onAuthenticated }) {
         setSubmitting(true)
         setError('')
         try {
-            const response = await axios.post("http://localhost:3000/api/auth/login", {
+            const response = await axios.post(`${AUTH_API_BASE_URL}/api/auth/login`, {
                 email: form.email,
                 password: form.password
             }, {
@@ -71,7 +72,7 @@ export default function Login({ onAuthenticated }) {
 
                     <button
                         onClick={() => {
-                            window.location.href = 'http://localhost:3000/api/auth/google';
+                            window.location.href = `${AUTH_API_BASE_URL}/api/auth/google`;
                         }}
                         type="button" className="btn btn-google" aria-label="Continue with Google">
                         <span className="btn-google-icon" aria-hidden>G</span>
